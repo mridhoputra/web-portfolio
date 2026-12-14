@@ -60,13 +60,19 @@ const ExperienceDetails = ({
               md:w-24
             "
           >
-            <Image
-              src={logo}
-              alt={logoAlt}
-              width={80}
-              height={80}
-              className="h-auto w-full object-contain"
-            />
+            {logo ? (
+              <Image
+                src={logo}
+                alt={logoAlt}
+                width={80}
+                height={80}
+                className="h-auto w-full object-contain"
+              />
+            ) : (
+              <span className="text-2xl font-semibold tracking-tight text-gray-700" aria-label={logoAlt}>
+                M
+              </span>
+            )}
           </div>
         </div>
 

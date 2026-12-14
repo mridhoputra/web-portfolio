@@ -1,6 +1,7 @@
 import LogoKominfo from '../../public/images/logos/logo-kominfo.png';
 import LogoBelajariah from '../../public/images/logos/logo-belajariah.png';
 import LogoUnsri from '../../public/images/logos/logo-unsri.png';
+import LogoMercor from '../../public/images/logos/mercor.svg';
 
 export const EXPERIENCES = [
     {
@@ -29,6 +30,33 @@ export const EXPERIENCES = [
             'Menjadi penanggung jawab CMS Strapi untuk berbagai website OPD, kecamatan, dan kelurahan di Kota Palembang.',
 
             'Memanfaatkan AI tools seperti ChatGPT dan Claude untuk membantu workflow development secara lebih efisien.',
+        ],
+    },
+
+    {
+        logo: LogoMercor,
+        logoAlt: 'Mercor',
+
+        position: 'AI Training Data Writer & Reviewer (Freelance)',
+
+        company: 'Mercor',
+
+        startDate: new Date(2026, 9),
+
+        endDate: new Date(2026, 10),
+
+        currentlyWorkHere: false,
+
+        summary: [
+            'Merancang dan merekam workflow tugas profesional desktop untuk pelatihan dan evaluasi AI, disertai narasi bahasa Inggris yang menjelaskan keputusan dan cara verifikasi hasil.',
+            'Me-review rekaman dan deliverable dari writer lain berdasarkan standar kualitas dan kepatuhan, termasuk privasi data dan lisensi.',
+            'Memberikan keputusan approve atau revisi beserta feedback yang spesifik dan dapat ditindaklanjuti.',
+        ],
+
+        summaryEn: [
+            'Designed and recorded professional desktop task workflows for AI training and evaluation, with English narration explaining decisions and how results were verified.',
+            'Reviewed other writers’ recordings and deliverables against quality and compliance standards, including personal data and licensing.',
+            'Made approve-or-revise decisions and provided specific, actionable feedback.',
         ],
     },
 
