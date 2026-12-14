@@ -4,8 +4,10 @@ import { MapPin } from 'lucide-react';
 import SocialIcons from '@/components/data-display/social-icons';
 import Typography from '@/components/general/typography';
 import Container from '@/components/layout/container';
+import { getMessages } from '@/i18n/content';
 
-const HeroSection = () => {
+const HeroSection = ({ lang = 'id' }) => {
+  const t = getMessages(lang);
   return (
     <Container id="hero">
       <div className="flex flex-col gap-16 md:grid md:grid-cols-[1fr_260px] md:items-center">
@@ -13,29 +15,14 @@ const HeroSection = () => {
         <div className="flex max-w-3xl flex-col justify-center gap-8 2xl:gap-12">
           <div className="flex flex-col gap-5">
             <Typography variant="h1">
-              Halo, saya Ridho{' '}
+              {t.heroTitle}{' '}
               <span className="inline-block animate-waving-hand">
                 👋
               </span>
             </Typography>
 
             <Typography className="leading-relaxed">
-              Saya adalah seorang mobile developer yang berfokus
-              pada pengembangan aplikasi Android dan iOS menggunakan
-              Flutter, dengan pengalaman lebih dari 5 tahun dalam
-              pengembangan aplikasi mobile.
-              <br />
-              <br />
-              Dalam proses pengembangan aplikasi, saya mengutamakan
-              user experience agar aplikasi tidak hanya memiliki
-              tampilan yang menarik, tetapi juga nyaman, mudah
-              digunakan, dan memberikan pengalaman yang baik
-              bagi pengguna.
-              <br />
-              <br />
-              Saya telah mengembangkan dan merilis beberapa aplikasi
-              ke Play Store dan App Store untuk kebutuhan perusahaan
-              maupun project freelance.
+              {t.hero.split('\n\n').map((paragraph) => <span className="mb-4 block" key={paragraph}>{paragraph}</span>)}
             </Typography>
           </div>
 
@@ -59,7 +46,7 @@ const HeroSection = () => {
               </div>
 
               <Typography>
-                Terbuka untuk freelance project aplikasi mobile
+                {t.available}
               </Typography>
             </div>
           </div>

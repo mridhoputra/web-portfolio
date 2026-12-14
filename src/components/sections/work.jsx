@@ -4,6 +4,7 @@ import ProjectDetails from '@/components/data-display/project-details';
 import Tag from '@/components/data-display/tag';
 import Typography from '@/components/general/typography';
 import Container from '@/components/layout/container';
+import { getMessages } from '@/i18n/content';
 
 const ALL_PROJECTS =
   PROJECT_SECTIONS.flatMap(
@@ -20,7 +21,8 @@ const otherProjects =
     (project) => !project.featured
   );
 
-const WorkSection = () => {
+const WorkSection = ({ lang = 'id' }) => {
+  const t = getMessages(lang);
   return (
     <Container
       id="work"
@@ -28,16 +30,13 @@ const WorkSection = () => {
     >
       {/* Header */}
       <div className="flex flex-col items-center gap-4">
-        <Tag label="Project" />
+        <Tag label={t.project} />
 
         <Typography
           variant="subtitle"
           className="max-w-3xl text-center leading-relaxed"
         >
-          Beberapa aplikasi mobile dan sistem digital yang pernah
-          saya kembangkan, mulai dari layanan publik pemerintahan,
-          enterprise system, hingga aplikasi edukasi yang telah
-          digunakan oleh pengguna nyata.
+          {t.workDesc}
         </Typography>
       </div>
 
@@ -48,13 +47,11 @@ const WorkSection = () => {
             variant="h3"
             className="text-gray-900"
           >
-            Featured Projects
+            {t.featured}
           </Typography>
 
           <Typography className="max-w-3xl leading-relaxed">
-            Beberapa project utama yang menjadi fokus pengembangan
-            dan memiliki kontribusi besar dalam implementasi sistem
-            digital di dunia nyata.
+            {t.featuredDesc}
           </Typography>
         </div>
 
@@ -63,6 +60,7 @@ const WorkSection = () => {
             <ProjectDetails
               key={project.id}
               {...project}
+              lang={lang}
             />
           ))}
         </div>
@@ -75,13 +73,11 @@ const WorkSection = () => {
             variant="h3"
             className="text-gray-900"
           >
-            Other Projects
+            {t.other}
           </Typography>
 
           <Typography className="max-w-3xl leading-relaxed">
-            Project lainnya yang dikembangkan untuk kebutuhan
-            edukasi, multimedia interaktif, maintenance aplikasi,
-            dan freelance mobile development.
+            {t.otherDesc}
           </Typography>
         </div>
 
@@ -128,7 +124,7 @@ const WorkSection = () => {
                 </div>
 
                 <a
-                  href={`/projects/${project.slug}`}
+                  href={`/${lang}/projects/${project.slug}`}
                   className="
                     mt-2
                     text-sm
@@ -138,7 +134,7 @@ const WorkSection = () => {
                     underline-offset-4
                   "
                 >
-                  View Case Study →
+                  {t.caseStudy} →
                 </a>
               </div>
             </div>

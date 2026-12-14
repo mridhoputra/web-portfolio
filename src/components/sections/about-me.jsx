@@ -3,12 +3,14 @@ import Image from 'next/image';
 import Tag from '@/components/data-display/tag';
 import Container from '@/components/layout/container';
 import Typography from '@/components/general/typography';
+import { getMessages } from '@/i18n/content';
 
-const AboutMeSection = () => {
+const AboutMeSection = ({ lang = 'id' }) => {
+  const t = getMessages(lang);
   return (
     <Container className="bg-gray-50" id="about">
       <div className="self-center">
-        <Tag label="Tentang Saya" />
+        <Tag label={t.aboutTag} />
       </div>
 
       <div className="flex w-full flex-col items-start gap-12 lg:flex-row lg:items-start">
@@ -34,56 +36,34 @@ const AboutMeSection = () => {
         {/* Content */}
         <div className="flex w-full max-w-2xl flex-col gap-6 lg:w-[58%]">
           <Typography variant="h3">
-            Perjalanan Saya di Dunia Mobile Development
+            {t.aboutTitle}
           </Typography>
 
           <Typography className="leading-relaxed">
-            Saya mulai mendalami pengembangan aplikasi mobile
-            sejak tahun 2020 melalui program beasiswa IDCamp
-            dan learning path Android Developer dari Dicoding.
-            Pada awal karier, saya bekerja sebagai React Native
-            developer sebelum akhirnya beralih menggunakan
-            Flutter pada tahun 2022.
+            {t.about[0]}
           </Typography>
 
           <Typography className="leading-relaxed">
-            Sejak menggunakan Flutter, saya telah terlibat dalam
-            pengembangan dan migrasi beberapa aplikasi production,
-            termasuk proses migrasi aplikasi dari React Native
-            ke Flutter untuk meningkatkan maintainability dan
-            pengalaman pengguna aplikasi.
+            {t.about[1]}
           </Typography>
 
           <Typography className="leading-relaxed">
-            Dalam proses pengembangan aplikasi, saya mengutamakan
-            user experience sebagai bagian penting dari sebuah
-            produk digital. Bagi saya, aplikasi yang baik bukan
-            hanya memiliki tampilan yang menarik, tetapi juga
-            harus nyaman digunakan, mudah dipahami, dan mampu
-            memberikan pengalaman yang konsisten bagi pengguna.
+            {t.about[2]}
           </Typography>
 
           <Typography className="leading-relaxed">
-            Selama lebih dari 5 tahun bekerja di Dinas Komunikasi
-            dan Digital Kota Palembang, saya juga terlibat dalam
-            maintenance website berbasis Next.js serta pengelolaan
-            CMS Strapi untuk berbagai website OPD, kecamatan,
-            dan kelurahan di Kota Palembang.
+            {t.about[3]}
           </Typography>
 
           <Typography className="leading-relaxed">
-            Saya juga memanfaatkan AI-assisted workflow untuk
-            membantu proses pengembangan aplikasi agar lebih
-            efisien, mulai dari debugging, eksplorasi solusi,
-            hingga iterasi pengembangan fitur secara lebih cepat
-            dan terstruktur.
+            {t.about[4]}
           </Typography>
 
           {/* Quick Info */}
           <div className="mt-2 grid gap-4 md:grid-cols-2">
             <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
               <Typography className="font-semibold text-gray-900">
-                Pendidikan
+                {t.education}
               </Typography>
 
               <Typography variant="body3">
@@ -95,7 +75,7 @@ const AboutMeSection = () => {
 
             <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
               <Typography className="font-semibold text-gray-900">
-                Pengalaman
+                {t.experience}
               </Typography>
 
               <Typography variant="body3">
@@ -107,7 +87,7 @@ const AboutMeSection = () => {
 
             <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
               <Typography className="font-semibold text-gray-900">
-                Project
+                {t.project}
               </Typography>
 
               <Typography variant="body3">
@@ -119,7 +99,7 @@ const AboutMeSection = () => {
 
             <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
               <Typography className="font-semibold text-gray-900">
-                Status
+                {t.status}
               </Typography>
 
               <Typography variant="body3">

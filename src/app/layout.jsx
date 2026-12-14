@@ -72,10 +72,12 @@ export const viewport = {
 const googleAnalyticsId =
   process.env.GOOGLE_ANALYTICS_ID;
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children, params }) {
+  const routeParams = params ? await params : {};
+  const lang = routeParams.lang || 'id';
   return (
     <html
-      lang="id"
+      lang={lang}
       className="!scroll-smooth"
     >
       <body
@@ -107,13 +109,13 @@ export default function RootLayout({ children }) {
           </>
         )}
 
-        <Header />
+        <Header lang={lang} />
 
         <main className="flex min-h-screen w-full flex-col">
           {children}
         </main>
 
-        <Footer />
+        <Footer lang={lang} />
       </body>
     </html>
   );

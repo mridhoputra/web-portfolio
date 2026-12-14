@@ -1,7 +1,6 @@
 'use client';
 
 import {
-    use,
     useState,
 } from 'react';
 
@@ -24,16 +23,14 @@ import Tag from '@/components/data-display/tag';
 import Link from '@/components/navigation/link';
 
 import ProjectGalleryModal from '@/components/project/project-gallery-modal';
+import { getMessages } from '@/i18n/content';
 
-const ProjectDetailPage = ({
-    params,
-}) => {
-    const resolvedParams =
-        use(params);
+const ProjectDetailPage = ({ lang, slug }) => {
+    const t = getMessages(lang);
 
     const project =
         getProjectBySlug(
-            resolvedParams.slug
+            slug
         );
 
     if (!project) {
@@ -235,7 +232,7 @@ const ProjectDetailPage = ({
                       "
                                         >
                                             <Globe size={18} />
-                                            Visit Website
+                                            {t.visitWebsite}
                                             <ExternalLink size={16} />
                                         </Link>
                                     )}
@@ -406,7 +403,7 @@ const ProjectDetailPage = ({
                             variant="h3"
                             className="text-gray-900"
                         >
-                            Overview
+                            {t.overview}
                         </Typography>
 
                         <Typography className="max-w-5xl leading-relaxed">
@@ -423,8 +420,7 @@ const ProjectDetailPage = ({
                                 variant="h3"
                                 className="text-gray-900"
                             >
-                                Role &
-                                Contribution
+                                {t.role}
                             </Typography>
 
                             <ul className="flex flex-col gap-4">
@@ -469,7 +465,7 @@ const ProjectDetailPage = ({
                                 variant="h3"
                                 className="text-gray-900"
                             >
-                                Features
+                                {t.features}
                             </Typography>
 
                             <div className="flex flex-wrap gap-3">
@@ -496,7 +492,7 @@ const ProjectDetailPage = ({
                             variant="h3"
                             className="text-gray-900"
                         >
-                            Technologies
+                            {t.technologies}
                         </Typography>
 
                         <div className="flex flex-wrap gap-3">
@@ -523,7 +519,7 @@ const ProjectDetailPage = ({
                                 variant="h3"
                                 className="text-gray-900"
                             >
-                                Achievements
+                                {t.achievements}
                             </Typography>
 
                             <ul className="flex flex-col gap-4">
@@ -568,7 +564,7 @@ const ProjectDetailPage = ({
                                 variant="h3"
                                 className="text-gray-900"
                             >
-                                Impact
+                                {t.impact}
                             </Typography>
 
                             <ul className="flex flex-col gap-4">

@@ -11,6 +11,7 @@ import Typography from '@/components/general/typography';
 import Link from '@/components/navigation/link';
 import Tag from '@/components/data-display/tag';
 import Card from '@/components/layout/card';
+import { getMessages } from '@/i18n/content';
 
 const ProjectDetails = ({
   slug,
@@ -24,7 +25,9 @@ const ProjectDetails = ({
   websiteLink,
   screenshots,
   previewImageIndex,
+  lang = 'id',
 }) => {
+  const t = getMessages(lang);
   const previewImage =
     screenshots?.[
     previewImageIndex || 0
@@ -136,7 +139,7 @@ const ProjectDetails = ({
           {/* Actions */}
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
-              href={`/projects/${slug}`}
+              href={`/${lang}/projects/${slug}`}
               noCustomization
               className="
                 inline-flex
@@ -154,7 +157,7 @@ const ProjectDetails = ({
                 hover:bg-black
               "
             >
-              View Case Study
+              {t.caseStudy}
               <ArrowRight size={18} />
             </Link>
 
@@ -184,7 +187,7 @@ const ProjectDetails = ({
                 "
               >
                 <Smartphone size={18} />
-                Play Store
+                {t.playStore}
                 <ExternalLink
                   size={16}
                 />
@@ -248,7 +251,7 @@ const ProjectDetails = ({
                 "
               >
                 <Globe size={18} />
-                Visit Website
+              {t.visitWebsite}
                 <ExternalLink size={16} />
               </Link>
             )}

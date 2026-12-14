@@ -17,7 +17,10 @@ const ExperienceDetails = ({
   startDate,
   endDate,
   summary,
+  summaryEn,
+  lang = 'id',
 }) => {
+  const locale = lang === 'en' ? 'en-US' : 'id-ID';
   return (
     <div
       className="
@@ -101,15 +104,15 @@ const ExperienceDetails = ({
                 className="font-medium text-gray-700"
               >
                 {new Intl.DateTimeFormat(
-                  'id-ID',
+                  locale,
                   dateFormatOptions
                 ).format(startDate)}{' '}
                 -{' '}
                 {currentlyWorkHere
-                  ? 'Sekarang'
+                  ? (lang === 'en' ? 'Present' : 'Sekarang')
                   : endDate
                     ? new Intl.DateTimeFormat(
-                      'id-ID',
+                      locale,
                       dateFormatOptions
                     ).format(endDate)
                     : '-'}
@@ -119,7 +122,7 @@ const ExperienceDetails = ({
 
           {/* Summary */}
           <ul className="flex flex-col gap-3">
-            {summary?.map((sentence, index) => (
+            {(lang === 'en' ? (summaryEn || summary) : summary)?.map((sentence, index) => (
               <li
                 key={index}
                 className="flex items-start gap-3"

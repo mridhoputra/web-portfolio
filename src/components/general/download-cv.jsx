@@ -1,13 +1,15 @@
 'use client';
 
 import Button from '@/components/general/button';
+import { cvFiles, getMessages } from '@/i18n/content';
 
-const DownloadCV = () => {
+const DownloadCV = ({ lang = 'id' }) => {
+  const t = getMessages(lang);
   return (
-    <Button
-      onClick={() => window?.open('/files/m-ridho-putra-2026.pdf', '_blank')}
-    >
-      Download CV
+    <Button asChild>
+      <a href={cvFiles[lang] || cvFiles.id} target="_blank" rel="noopener noreferrer" download>
+        {t.download}
+      </a>
     </Button>
   );
 };

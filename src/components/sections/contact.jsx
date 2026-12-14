@@ -18,6 +18,7 @@ import Container from '@/components/layout/container';
 import useWindowSize from '@/hooks/use-window-size';
 
 import { copyTextToClipboard } from '@/lib/utils';
+import { getMessages } from '@/i18n/content';
 
 const email = 'mridhoputra7@gmail.com';
 
@@ -26,7 +27,8 @@ const phone = '085709757435';
 const whatsappUrl =
   'https://wa.me/6285709757435/?text=Halo%20Ridho,%20saya%20tertarik%20untuk%20berdiskusi%20terkait%20project%20atau%20kolaborasi.';
 
-const ContactSection = () => {
+const ContactSection = ({ lang = 'id' }) => {
+  const t = getMessages(lang);
   const { width } = useWindowSize();
 
   const [isCopied, setIsCopied] =
@@ -58,7 +60,7 @@ const ContactSection = () => {
 
       setCopiedValueType(null);
 
-      alert('Unable to copy!');
+      alert(t.copyError);
     }
   };
 
@@ -73,7 +75,7 @@ const ContactSection = () => {
           text-center
         "
       >
-        <Tag label="Kontak" />
+        <Tag label={t.contact} />
 
         <div className="space-y-4">
           <Typography
@@ -86,9 +88,7 @@ const ContactSection = () => {
               md:text-5xl
             "
           >
-            Let's Build Something
-            Meaningful
-            Together
+            {t.contactTitle}
           </Typography>
 
           <Typography
@@ -101,12 +101,7 @@ const ContactSection = () => {
               md:text-base
             "
           >
-            Terbuka untuk freelance
-            project, kolaborasi remote,
-            maupun peluang jangka panjang
-            dalam pengembangan aplikasi
-            Flutter, integrasi backend,
-            dan produk digital modern.
+            {t.contactDesc}
           </Typography>
         </div>
       </div>
@@ -185,7 +180,7 @@ const ContactSection = () => {
               isCopied &&
               copiedValueType === 'email'
             }
-            tooltipText="Copied!"
+            tooltipText={t.copied}
           >
             <Copy className="h-4 w-4" />
           </IconButton>
@@ -266,7 +261,7 @@ const ContactSection = () => {
               isCopied &&
               copiedValueType === 'phone'
             }
-            tooltipText="Copied!"
+            tooltipText={t.copied}
           >
             <Copy className="h-4 w-4" />
           </IconButton>
@@ -286,9 +281,7 @@ const ContactSection = () => {
           <MapPin className="h-4 w-4" />
 
           <span>
-            Berbasis di Palembang,
-            Indonesia • Siap Bekerja
-            Secara Remote
+            {t.based}
           </span>
         </div>
 
@@ -308,7 +301,7 @@ const ContactSection = () => {
               text-gray-500
             "
           >
-            Let's connect
+            {t.connect}
           </Typography>
 
           <SocialIcons />
